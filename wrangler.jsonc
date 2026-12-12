@@ -1,0 +1,50 @@
+{
+	"name": "launcher",
+  "main": "src/worker.js",
+	"compatibility_date": "2026-08-08",
+  "routes": [
+	  {
+	    "pattern": "launcher.arsuup.fr",
+	    "zone_name": "arsuup.fr",
+	    "custom_domain": true,
+	    "enabled": true,
+	    "previews_enabled": false
+	  },
+    {
+	    "pattern": "pub-pouet.arsuup.fr",
+	    "zone_name": "arsuup.fr",
+	    "custom_domain": true,
+	    "enabled": true,
+	    "previews_enabled": false
+	  }
+  ],
+	"assets": {
+    "binding": "ASSETS",
+		"directory": "./public"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+  "services": [
+    {
+      "binding": "ERROR_SERVICE",
+      "service": "error-page"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "LAUNCHER_DATA",
+      "bucket_name": "launcher"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "LAUNCHER_D1",
+      "database_id": "dfa1efb8-a843-4412-9dbd-a6fa6b2764f5"
+    }
+  ]
+}
